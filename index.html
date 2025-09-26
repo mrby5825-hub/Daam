@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعم - منصة دعم المعاملات البنكية</title>
+    <style>
+        /* تعريف الألوان الأساسية */
+        :root {
+            --primary-blue: #0A72B8;
+            /* أزرق داكن احترافي */
+            --secondary-blue: #40A4D9;
+            /* أزرق فاتح / للحدود */
+            --green-accent: #6AD342;
+            --text-dark: #333333;
+            --text-light: #555555;
+            --background-light: #ffffff;
+            --background-content: rgba(255, 255, 255, 0.9);
+            /* خلفية بيضاء شبه شفافة للمحتوى */
+            --background-gray: #f8f8f8;
+            --shadow-primary: 0 5px 20px rgba(10, 114, 184, 0.2);
+            --shadow-secondary: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* أنماط عامة للـ Body */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-light);
+            /* خلفية بيضاء افتراضية */
+            color: var(--text-dark);
+            min-height: 100vh;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* 1. خلفية الصفحة الرئيسية (Home) لتغطية الشاشة بالكامل */
+        #home {
+            position: relative;
+            padding-bottom: 50px;
+            /* لضمان ظهور الفوتر بشكل جيد */
+        }
+
+        #home::before {
+            content: "";
+            position: fixed;
+            /* لتثبيت الصورة */
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            /* التعديل هنا: استخدام صورة مبنى البنك */
+            background: url('img/الخليفة.jpg') no-repeat center center fixed;
+            background-size: cover;
+            /* تغطية كاملة للصفحة */
+            z-index: -1;
+            opacity: 1;
+            /* جعلها مرئية */
+        }
+
+        /* إزالة خلفية الصورة المتحركة الملغاة في الكود الأصلي */
+        .animated-bg {
+            display: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* الشعار بالصورة */
+        .logo-img {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 150px;
+            height: auto;
+            z-index: 100;
+        }
+
+        /* لتجنب تداخل محتوى الصفحة الرئيسية مع الشعار */
+        .main-content.home-hero {
+            padding-top: 100px;
+        }
+
+
+        /* القائمة */
+        nav {
+            background-color: var(--background-content);
+            padding: 15px 0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-secondary);
+            border: 1px solid var(--secondary-blue);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--secondary-blue);
+            color: white;
+            box-shadow: 0 0 10px rgba(64, 164, 217, 0.5);
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--background-content);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-blue);
+        }
+
+        .main-content h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        .main-content h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: var(--primary-blue);
+        }
+
+        .main-content p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--text-light);
+        }
+
+        /* الأزرار */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 17px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: white;
+            box-shadow: 0 4px 15px rgba(10, 114, 184, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--background-light);
+            color: var(--primary-blue);
+            border: 2px solid var(--secondary-blue);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(10, 114, 184, 0.5);
+        }
+
+        /* قسم الميزات */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .feature-card {
+            background-color: var(--background-content);
+            padding: 30px;
+            border-radius: 15px;
+            width: 300px;
+            text-align: center;
+            box-shadow: var(--shadow-secondary);
+            border: 1px solid var(--secondary-blue);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-primary);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        /* قسم الخطوات */
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin: 60px 0;
+            gap: 20px;
+        }
+
+        .step {
+            text-align: center;
+            max-width: 250px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(10, 114, 184, 0.5);
+        }
+
+        .step h3 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        /* قسم الشركاء */
+        .partners {
+            text-align: center;
+            margin: 60px 0;
+            padding: 40px 20px;
+            background-color: var(--background-gray);
+            border-radius: 15px;
+            border: 1px solid var(--secondary-blue);
+        }
+
+        .partners h2 {
+            color: var(--primary-blue);
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        .partner-logos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .partner-logo {
+            width: 120px;
+            height: 80px;
+            background-color: var(--background-light);
+            border: 2px solid var(--secondary-blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--primary-blue);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* نماذج */
+        .form-container {
+            background-color: var(--background-gray);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-secondary);
+            border: 1px solid var(--secondary-blue);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 18px;
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: var(--background-light);
+            border: 1px solid var(--secondary-blue);
+            border-radius: 5px;
+            color: var(--text-dark);
+            font-size: 16px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 10px rgba(10, 114, 184, 0.5);
+        }
+
+        /* صفحة اتصل بنا */
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            background-color: var(--background-light);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--secondary-blue);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(10, 114, 184, 0.4);
+        }
+
+        .contact-item h3 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .contact-item p {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* صفحة الحصول على رقم فوري */
+        .number-generator {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .number-display {
+            font-size: 60px;
+            color: var(--primary-blue);
+            text-shadow: none;
+            margin: 30px 0;
+            background-color: var(--background-light);
+            padding: 20px;
+            border-radius: 15px;
+            display: inline-block;
+            min-width: 200px;
+            border: 2px dashed var(--secondary-blue);
+            box-shadow: 0 0 15px rgba(10, 114, 184, 0.3);
+        }
+
+        /* صفحة الأسئلة الشائعة */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--background-light);
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-secondary);
+            border-left: 3px solid var(--secondary-blue);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            color: var(--primary-blue);
+        }
+
+        .faq-question:hover {
+            background-color: rgba(10, 114, 184, 0.1);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--text-dark);
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        .faq-item.active .faq-question {
+            color: var(--primary-blue);
+            background-color: rgba(10, 114, 184, 0.05);
+        }
+
+        /* تذييل الصفحة */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            border-top: 1px solid var(--secondary-blue);
+            color: var(--text-dark);
+            background-color: var(--background-gray);
+        }
+
+        /* إخفاء الصفحات */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* تأثيرات للتفاعل */
+        .highlight {
+            transition: all 0.5s ease;
+            box-shadow: 0 0 15px rgba(10, 114, 184, 0.9);
+        }
+
+        /* إعادة تعيين خلفية الصفحات الأخرى لضمان أنها بيضاء */
+        /* هذه الصفحات يجب أن تكون خلفيتها بيضاء */
+        #register,
+        #complaint,
+        #contact,
+        #number,
+        #faq {
+            background: none;
+        }
+
+        /* لضمان وضوح النص فوق الصورة، تم تقليل شفافية خلفية محتوى الصفحة الرئيسية قليلاً */
+        .main-content.home-hero {
+            background-color: rgba(255, 255, 255, 0.85);
+            /* تم تقليل الشفافية إلى 85% لزيادة وضوح النص */
+        }
+    </style>
+</head>
+
+<body>
+    <img src="img/الشعار.jpg" alt="شعار دعم" class="logo-img">
+
+    <div class="container">
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showPage('home')">الرئيسية</a></li>
+                <li><a href="#" onclick="showPage('contact')">اتصل بنا</a></li>
+                <li><a href="#" onclick="showPage('number')">الحصول على رقم فوري</a></li>
+                <li><a href="#" onclick="showPage('complaint')">قدم شكوى</a></li>
+                <li><a href="#" onclick="showPage('faq')">الأسئلة الشائعة</a></li>
+            </ul>
+        </nav>
+
+        <div id="home" class="page active">
+            <div class="main-content home-hero">
+                <h1>لأن معاملاتك البنكية تستحق الدعم</h1>
+                <p>منصة "دعم" تقدم لك المساعدة في حل مشكلات المعاملات البنكية الإلكترونية بسرعة وفعالية. نحن هنا لضمان
+                    حصولك على الدعم الذي تحتاجه.</p>
+                <div class="buttons">
+                    <a href="#" class="btn btn-primary" onclick="showPage('register')">إنشاء حساب</a>
+                    <a href="#" class="btn btn-secondary" onclick="showPage('complaint')">قدم شكوى</a>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>أمان تام</h3>
+                    <p>نضمن حماية بياناتك ومعاملاتك باستخدام أحدث تقنيات التشفير.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>سرعة الاستجابة</h3>
+                    <p>نتابع شكواك مع البنوك مباشرة لضمان أسرع وقت للحل.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>متابعة مستمرة</h3>
+                    <p>يمكنك متابعة حالة شكواك خطوة بخطوة من خلال حسابك.</p>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <h2>كيفية استخدام المنصة</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>إنشاء حساب</h3>
+                        <p>قم بإنشاء حساب مجاني على المنصة في دقائق معدودة.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>تقديم الشكوى</h3>
+                        <p>املأ نموذج الشكوى مع تفاصيل المعاملة والمشكلة.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>المتابعة</h3>
+                        <p>تابع حالة شكواك وتلقى التحديثات بشكل مستمر.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>الحل</h3>
+                        <p>احصل على حل لمشكلتك في أسرع وقت ممكن.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="partners">
+                <h2>البنوك الشريكة</h2>
+                <div class="partner-logos">
+                    <div class="partner-logo">بنك مصر</div>
+                    <div class="partner-logo">البنك الأهلي</div>
+                    <div class="partner-logo">بنك القاهرة</div>
+                    <div class="partner-logo">QNB</div>
+                    <div class="partner-logo">CIB</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="register" class="page">
+            <div class="main-content">
+                <h1>إنشاء حساب جديد</h1>
+                <div class="form-container">
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="fullName">الاسم الكامل</label>
+                            <input type="text" id="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">كلمة المرور</label>
+                            <input type="password" id="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">تأكيد كلمة المرور</label>
+                            <input type="password" id="confirmPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">إنشاء الحساب</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="complaint" class="page">
+            <div class="main-content">
+                <h1>تقديم شكوى</h1>
+                <div class="form-container">
+                    <form id="complaintForm">
+                        <div class="form-group">
+                            <label for="complaintName">الاسم</label>
+                            <input type="text" id="complaintName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="complaintEmail">البريد الإلكتروني</label>
+                            <input type="email" id="complaintEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bankName">اسم البنك</label>
+                            <select id="bankName" required>
+                                <option value="">اختر البنك</option>
+                                <option value="بنك مصر">بنك مصر</option>
+                                <option value="البنك الأهلي المصري">البنك الأهلي المصري</option>
+                                <option value="بنك القاهرة">بنك القاهرة</option>
+                                <option value="البنك التجاري الدولي">البنك التجاري الدولي</option>
+                                <option value="QNB">QNB</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="transactionNumber">رقم المعاملة</label>
+                            <input type="text" id="transactionNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="complaintDetails">تفاصيل الشكوى</label>
+                            <textarea id="complaintDetails" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">إرسال الشكوى</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="contact" class="page">
+            <div class="main-content">
+                <h1>اتصل بنا</h1>
+                <p>يمكنك التواصل معنا عبر الوسائل التالية:</p>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h3>رقم الهاتف الرئيسي</h3>
+                        <p>19010</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>رقم الطوارئ</h3>
+                        <p>19191</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>البريد الإلكتروني</h3>
+                        <p>support@daam.com</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px;">
+                    <h2>وسائل التواصل الاجتماعي</h2>
+                    <div class="buttons" style="margin-top: 20px;">
+                        <a href="#" class="btn btn-secondary">فيسبوك</a>
+                        <a href="#" class="btn btn-secondary">تويتر</a>
+                        <a href="#" class="btn btn-secondary">لينكد إن</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="number" class="page">
+            <div class="main-content">
+                <h1>الحصول على رقم فوري</h1>
+                <p>اضغط على الزر أدناه للحصول على رقم فوري لمتابعة شكواك</p>
+
+                <div class="number-generator">
+                    <div class="number-display" id="randomNumber">- - -</div>
+                    <button class="btn btn-primary" onclick="generateRandomNumber()">احصل على رقم فوري</button>
+                </div>
+
+                <p style="margin-top: 30px;">يمكنك استخدام هذا الرقم لمتابعة حالة شكواك في أي وقت</p>
+            </div>
+        </div>
+
+        <div id="faq" class="page">
+            <div class="main-content">
+                <h1>الأسئلة الشائعة</h1>
+                <p>إجابات على أكثر الأسئلة شيوعًا حول منصة "دعم"</p>
+
+                <div class="faq-container">
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <div class="faq-question">
+                            <span>ما هي منصة "دعم"؟</span>
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>ج: "دعم" هي منصة إلكترونية تهدف إلى مساعدة الأفراد في تقديم ومتابعة شكاوى المعاملات
+                                البنكية الإلكترونية مع البنوك بشكل فعال وآمن، لتسريع عملية الحل.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <div class="faq-question">
+                            <span>هل المنصة مجانية؟</span>
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>ج: نعم، خدمات تقديم الشكاوى الأساسية مجانية للمستخدمين.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <div class="faq-question">
+                            <span>ما هي أنواع الشكاوى التي يمكنني تقديمها؟</span>
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>ج: يمكنك تقديم شكاوى متعلقة بالمعاملات البنكية الإلكترونية مثل: عمليات الخصم الخاطئة، فشل
+                                عمليات التحويل، المعاملات غير المصرح بها، مشاكل خدمات الدفع عبر الإنترنت، وغيرها.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <div class="faq-question">
+                            <span>ما هي المدة اللازمة لحل الشكوى؟</span>
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>ج: تختلف المدة حسب طبيعة الشكوى وتجاوب البنك. منصة "دعم" تعمل على تسريع العملية، وستتلقى
+                                تحديثات مستمرة عن حالة شكواك.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <div class="faq-question">
+                            <span>هل معلوماتي وبياناتي الشخصية آمنة على المنصة؟</span>
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>ج: نعم، نستخدم أحدث تقنيات التشفير والبروتوكولات الأمنية لحماية جميع بياناتك الشخصية
+                                وبيانات معاملاتك. يتم التعامل مع معلوماتك بسرية تامة.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <div class="faq-question">
+                            <span>هل يمكنني تقديم شكوى دون إنشاء حساب؟</span>
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>ج: لا، يجب إنشاء حساب لضمان سرية معلوماتك وتسهيل عملية متابعة الشكوى بشكل فعال.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2025 منصة "دعم"</p>
+    </footer>
+
+    <script>
+        // وظيفة للتبديل بين الصفحات
+        function showPage(pageId) {
+            // إخفاء جميع الصفحات
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // إظهار الصفحة المطلوبة
+            document.getElementById(pageId).classList.add('active');
+
+            // إضافة تأثير الضوء للصفحات التي ليست الرئيسية
+            if (pageId !== 'home') {
+                document.getElementById(pageId).classList.add('highlight');
+                setTimeout(() => {
+                    document.getElementById(pageId).classList.remove('highlight');
+                }, 500);
+            }
+
+            // التمرير إلى أعلى الصفحة
+            window.scrollTo(0, 0);
+        }
+
+        // وظيفة لتبديل فتح وإغلاق الأسئلة الشائعة
+        function toggleFAQ(element) {
+            element.classList.toggle('active');
+
+            // تغيير علامة + إلى - عند الفتح
+            const icon = element.querySelector('.faq-question span:last-child');
+            if (element.classList.contains('active')) {
+                icon.textContent = '–';
+            } else {
+                icon.textContent = '+';
+            }
+        }
+
+        // وظيفة لتوليد رقم عشوائي
+        function generateRandomNumber() {
+            const numbers = [108, 204, 315, 427, 539, 642, 758, 869, 971, 102];
+            const randomIndex = Math.floor(Math.random() * numbers.length);
+            const randomNum = numbers[randomIndex];
+
+            const numberDisplay = document.getElementById('randomNumber');
+            numberDisplay.textContent = randomNum;
+
+            // إضافة تأثير التوهج عند التوليد
+            numberDisplay.classList.add('highlight');
+            setTimeout(() => {
+                numberDisplay.classList.remove('highlight');
+            }, 500);
+        }
+
+        // منع إرسال النماذج (لأغراض العرض فقط)
+        document.getElementById('registerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('تم إنشاء الحساب بنجاح! (هذا عرض تجريبي)');
+            showPage('home');
+        });
+
+        document.getElementById('complaintForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('تم إرسال الشكوى بنجاح! (هذا عرض تجريبي)');
+            showPage('home');
+        });
+    </script>
+</body>
+
+</html>
